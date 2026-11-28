@@ -35,8 +35,8 @@
 </section>
 <div class="tool-layout container">
   <div class="tool-card card">
-    <div class="form-group"><label>Date of Birth</label><input type="date" id="ageDob"></div>
-    <div class="form-group"><label>As of Date</label><input type="date" id="ageAsOf"></div>
+    <div class="form-group"><label for="ageDob">Date of Birth</label><input type="date" id="ageDob"></div>
+    <div class="form-group"><label for="ageAsOf">As of Date</label><input type="date" id="ageAsOf"></div>
     <button class="btn-primary" onclick="calcAge()" style="width:100%;justify-content:center">Calculate Age</button>
     <div class="tool-result" id="ageResult">
       <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:14px">
@@ -100,14 +100,10 @@
     document.getElementById('ageDob').value=d.toISOString().split('T')[0];
   });
   function calcAge(){
-    var dob=new Date(document.getElementById('ageDob').value);
-    var asOf=new Date(document.getElementById('ageAsOf').value);
-    if(isNaN(dob)||isNaN(asOf)||dob>=asOf)return;
-    var y=asOf.getFullYear()-dob.getFullYear();
-    var m=asOf.getMonth()-dob.getMonth();
-    var d=asOf.getDate()-dob.getDate();
-    if(d<0){m--;var pm=new Date(asOf.getFullYear(),asOf.getMonth(),0);d+=pm.getDate();}
-    if(m<0){y--;m+=12;}
+    var dob=new Date(document.getElementById('ageDob').value+'T00:00:00');
+    var asOf=new Date(document.getElementById('ageAsOf').value+'T00:00:00');
+    if(isNaN(dob)||isNaN(asOf)||dob>asOf)return;
+    function anniversary(offset){var date=new Date(dob);var day=dob.getDate();date.setDate(1);date.setMonth(date.getMonth()+offset);var last=new Date(date);last.setMonth(last.getMonth()+1);last.setDate(0);date.setDate(Math.min(day,last.getDate()));return date;}var months=(asOf.getFullYear()-dob.getFullYear())*12+asOf.getMonth()-dob.getMonth();if(anniversary(months)>asOf)months--;var base=anniversary(months);var y=Math.floor(months/12),m=months%12,d=Math.round((Date.UTC(asOf.getFullYear(),asOf.getMonth(),asOf.getDate())-Date.UTC(base.getFullYear(),base.getMonth(),base.getDate()))/86400000);
     var totalDays=Math.round((asOf-dob)/86400000);
     var nextBday=new Date(asOf.getFullYear(),dob.getMonth(),dob.getDate());
     if(nextBday<=asOf)nextBday.setFullYear(asOf.getFullYear()+1);
@@ -120,7 +116,7 @@
   }
 </script>
 <script src="/cookie-consent.js"></script>
-<footer id="static-policy-footer" style="background:#050914;border-top:1px solid rgba(0,229,255,0.08);padding:24px;text-align:center;font-size:0.8rem;color:#8b93b0">
+<section class="static-content-section container" data-adg-source-depth="true"><h2>Month-end birthdays and exact examples</h2><p>This calculator uses clamped month anniversaries. If a month has no matching day number, its last day is used. From 31 January to 1 March 2026, the result is 0 years, 1 month and 1 day. An identical birth and comparison date gives zero. This arithmetic convention does not determine the legal age rule for a person born on 29 February.</p></section><footer id="static-policy-footer" style="background:#050914;border-top:1px solid rgba(0,229,255,0.08);padding:24px;text-align:center;font-size:0.8rem;color:#8b93b0">
   <nav aria-label="Policy links">
     <a href="/privacy/" style="color:#8b93b0;margin:0 10px;text-decoration:underline">Privacy Policy</a>
     <a href="/terms/" style="color:#8b93b0;margin:0 10px;text-decoration:underline">Terms of Use</a>
