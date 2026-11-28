@@ -18,3 +18,10 @@ jobs:
           python-version: '3.12'
       - name: Reject stale, generic or malformed content regressions
         run: python scripts/validate-content-regression.py
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Check civil-date arithmetic
+        run: |
+          node scripts/days-between-regression.cjs
+          node scripts/month-end-regression.cjs
