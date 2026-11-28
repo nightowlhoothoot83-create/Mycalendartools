@@ -25,3 +25,7 @@ jobs:
         run: |
           node scripts/days-between-regression.cjs
           node scripts/month-end-regression.cjs
+      - name: Check civil dates west and east of UTC
+        run: |
+          TZ=America/Los_Angeles node scripts/calendar-civil-date-regression.cjs
+          TZ=Australia/Brisbane node scripts/calendar-civil-date-regression.cjs
