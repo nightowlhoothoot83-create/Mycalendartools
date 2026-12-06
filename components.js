@@ -44,8 +44,8 @@ function renderNav() {
           </div>
         </li>
       </ul>
-      <a href="https://www.wheelnamepicker.com.au" class="nav-sister-pill" target="_blank" rel="noopener" title="Wheel Name Picker">🎡 WheelPicker</a>
-      <a href="https://www.mycalctools.net" class="nav-sister-pill" target="_blank" rel="noopener">🧮 MyCalcTools</a>
+      <a href="https://wheelnamepicker.com.au" class="nav-sister-pill" target="_blank" rel="noopener" title="Wheel Name Picker">🎡 WheelPicker</a>
+      <a href="https://mycalctools.net" class="nav-sister-pill" target="_blank" rel="noopener">🧮 MyCalcTools</a>
       <button class="nav-hamburger" id="hamburger" aria-label="Menu">
         <span></span><span></span><span></span>
       </button>
@@ -54,8 +54,8 @@ function renderNav() {
   <div class="nav-mobile-menu" id="mobileMenu">
     ${links.map(l => `<a href="${l.href}">${l.label}</a>`).join('')}
     ${moreLinks.map(l => `<a href="${l.href}">${l.label}</a>`).join('')}
-    <a href="https://www.wheelnamepicker.com.au" target="_blank" rel="noopener">🎡 Wheel Name Picker</a>
-    <a href="https://www.mycalctools.net" target="_blank" rel="noopener">🧮 MyCalcTools</a>
+    <a href="https://wheelnamepicker.com.au" target="_blank" rel="noopener">🎡 Wheel Name Picker</a>
+    <a href="https://mycalctools.net" target="_blank" rel="noopener">🧮 MyCalcTools</a>
   </div>`;
 }
 
@@ -132,13 +132,13 @@ function renderSiteFooter() {
             <li><button type="button" onclick="reopenCookiePreferences()" style="font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer">Cookie Settings</button></li>
             <li><a href="/terms/">Terms of Use</a></li>
             <li><a href="/sitemap">Sitemap</a></li>
-            <li><a href="https://www.mycalctools.net" target="_blank" rel="noopener">🧮 MyCalcTools</a></li>
+            <li><a href="https://mycalctools.net" target="_blank" rel="noopener">🧮 MyCalcTools</a></li>
           </ul>
         </div>
       </div>
       <div class="footer-bottom">
         <p>© ${new Date().getFullYear()} MyCalendarTools · Part of the <a href="https://ascensiondigitalgroup.com" target="_blank" rel="noopener" style="color:var(--cyan,#06d6ff);text-decoration:none"><strong>Ascension Digital Group</strong></a></p>
-        <p><a href="https://www.mycalctools.net" target="_blank" rel="noopener" style="color:var(--dim)">Sister site: mycalctools.net</a></p>
+        <p><a href="https://mycalctools.net" target="_blank" rel="noopener" style="color:var(--dim)">Sister site: mycalctools.net</a></p>
       </div>
     </div>
   </footer>`;
@@ -157,10 +157,10 @@ function renderGroupFooter() {
       <a href="/" title="MyCalendarTools" style="opacity:0.85;transition:opacity 0.2s" onmouseover="this.style.opacity=1" onmouseout="this.style.opacity=0.85">
         <img src="/assets/perf/mycalendartools-logo.webp" alt="MyCalendarTools" width="52" height="52" loading="lazy" decoding="async" style="width:52px;height:52px;border-radius:12px;object-fit:cover">
       </a>
-      <a href="https://www.mycalctools.net" target="_blank" rel="noopener" title="MyCalcTools" style="opacity:0.85;transition:opacity 0.2s" onmouseover="this.style.opacity=1" onmouseout="this.style.opacity=0.85">
+      <a href="https://mycalctools.net" target="_blank" rel="noopener" title="MyCalcTools" style="opacity:0.85;transition:opacity 0.2s" onmouseover="this.style.opacity=1" onmouseout="this.style.opacity=0.85">
         <img src="/assets/perf/mycalctools-logo.webp" alt="MyCalcTools" width="52" height="52" loading="lazy" decoding="async" style="width:52px;height:52px;border-radius:12px;object-fit:cover">
       </a>
-      <a href="https://www.wheelnamepicker.com.au" target="_blank" rel="noopener" title="Wheel Name Picker" style="opacity:0.85;transition:opacity 0.2s" onmouseover="this.style.opacity=1" onmouseout="this.style.opacity=0.85">
+      <a href="https://wheelnamepicker.com.au" target="_blank" rel="noopener" title="Wheel Name Picker" style="opacity:0.85;transition:opacity 0.2s" onmouseover="this.style.opacity=1" onmouseout="this.style.opacity=0.85">
         <img src="/assets/perf/wheelnamepicker-logo.webp" alt="Wheel Name Picker" width="52" height="52" loading="lazy" decoding="async" style="width:52px;height:52px;border-radius:12px;object-fit:cover">
       </a>
       <a href="https://raven-sharp.com" target="_blank" rel="noopener" title="Raven Sharp" style="opacity:0.85;transition:opacity 0.2s" onmouseover="this.style.opacity=1" onmouseout="this.style.opacity=0.85">
