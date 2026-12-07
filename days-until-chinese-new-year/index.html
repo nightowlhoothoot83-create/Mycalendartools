@@ -78,7 +78,7 @@
       <div id="cdLoading" style="color:var(--muted)">Calculating...</div>
       <div id="cdDisplay" style="display:none">
         <div style="font-family:Syne,sans-serif;font-size:clamp(3rem,12vw,6rem);font-weight:800;color:var(--cyan);line-height:1;margin-bottom:8px" id="cdDays"></div>
-        <div style="font-size:1rem;color:var(--muted);margin-bottom:24px">days to go</div>
+        <div style="font-size:1rem;color:var(--muted);margin-bottom:24px" id="cdDaysLabel">days to go</div>
         <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:24px">
           <div style="background:var(--surface2);border-radius:10px;padding:14px">
             <div style="font-family:Syne,sans-serif;font-size:1.4rem;font-weight:700;color:var(--accent)" id="cdHours">0</div>
@@ -108,7 +108,7 @@
     <ins class="adsbygoogle" style="display:inline-block;width:336px;height:280px" data-ad-client="ca-pub-1904958390525375" data-ad-slot="7308800071"></ins>
   </div>
   <section class="static-content-section container" data-static-seo="true">
-  <h2>What this countdown measures</h2><p>The timer counts to midnight in your device’s local time at the start of the next Chinese New Year date in its calendar. That is why viewers in Brisbane and Perth can see different hours remaining. The timer has dates through 2029. For later years, use the <a href="https://www.hko.gov.hk/en/gts/time/conversion.htm">Hong Kong Observatory’s Gregorian–lunar calendar tables</a>.</p><h2>Plan around the event you’re attending</h2><p>If you are organising a family dinner, use the countdown as a prompt to choose a date and send invitations. If you are booking for a lion dance or a lantern festival, check the venue’s date and start time. A local event may run on a nearby weekend, and a Lantern Festival event is separate from the first day the timer counts to.</p><h2>Share a date with people in other cities</h2><p>For a video call or livestream, send the event’s date, time and city rather than a screenshot of the countdown. Check the time in each guest’s city for the event date, especially if it falls near midnight.</p></section>
+  <h2>What this countdown measures</h2><p>The timer counts to midnight in your device’s local time at the start of the next Chinese New Year date in its calendar. That is why viewers in Brisbane and Perth can see different hours remaining. The timer has dates through 2032. For later years, use the <a href="https://www.hko.gov.hk/en/gts/time/conversion.htm">Hong Kong Observatory’s Gregorian–lunar calendar tables</a>.</p><h2>Plan around the event you’re attending</h2><p>If you are organising a family dinner, use the countdown as a prompt to choose a date and send invitations. If you are booking for a lion dance or a lantern festival, check the venue’s date and start time. A local event may run on a nearby weekend, and a Lantern Festival event is separate from the first day the timer counts to.</p><h2>Share a date with people in other cities</h2><p>For a video call or livestream, send the event’s date, time and city rather than a screenshot of the countdown. Check the time in each guest’s city for the event date, especially if it falls near midnight.</p></section>
   <div id="site-footer"></div>
   <div id="group-footer"></div>
   <script src="/components.js"></script>
@@ -119,28 +119,38 @@
     document.getElementById('group-footer').innerHTML = renderGroupFooter();
   </script>
   <script>
-    function getTarget(){
-  var dates = [[2026,1,17],[2027,1,6],[2028,0,26],[2029,1,13]];
-  var now = new Date();
-  for(var i=0;i<dates.length;i++){
-    var d=dates[i]; var dt=new Date(d[0],d[1],d[2]);
-    if(dt>now) return dt;
-  }
-  return null;
-}
+    function getTarget(now) {
+      // Hong Kong Observatory Gregorian–lunar calendar tables. JavaScript months start at zero.
+      var dates = [[2026,1,17],[2027,1,6],[2028,0,26],[2029,1,13],
+                   [2030,1,3],[2031,0,23],[2032,1,11]];
+      var today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+      for (var date of dates) {
+        var target = new Date(date[0], date[1], date[2]);
+        if (target >= today) return target;
+      }
+      return null;
+    }
     function updateCountdown(){
-      var target = getTarget();
-      if(!target){ document.getElementById('cdLoading').textContent='Date unavailable'; return; }
       var now = new Date();
-      var diff = target - now;
-      if(diff < 0){ document.getElementById('cdDays').textContent='0'; return; }
+      var target = getTarget(now);
+      var loading = document.getElementById('cdLoading');
+      var display = document.getElementById('cdDisplay');
+      if (!target) {
+        loading.textContent = 'Date unavailable';
+        loading.style.display = '';
+        display.style.display = 'none';
+        return;
+      }
+      var isToday = target <= now;
+      var diff = Math.max(0, target - now);
       var days = Math.floor(diff / 86400000);
       var hours = Math.floor((diff % 86400000) / 3600000);
       var mins = Math.floor((diff % 3600000) / 60000);
       var secs = Math.floor((diff % 60000) / 1000);
       document.getElementById('cdLoading').style.display='none';
       document.getElementById('cdDisplay').style.display='block';
-      document.getElementById('cdDays').textContent = days.toLocaleString();
+      document.getElementById('cdDays').textContent = isToday ? 'Today' : days.toLocaleString();
+      document.getElementById('cdDaysLabel').textContent = isToday ? 'Chinese New Year' : 'days to go';
       document.getElementById('cdHours').textContent = hours;
       document.getElementById('cdMinutes').textContent = mins;
       document.getElementById('cdSeconds').textContent = secs;

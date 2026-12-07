@@ -29,3 +29,5 @@ jobs:
         run: |
           TZ=America/Los_Angeles node scripts/calendar-civil-date-regression.cjs
           TZ=Australia/Brisbane node scripts/calendar-civil-date-regression.cjs
+          TZ=America/Los_Angeles node scripts/lunar-new-year-regression.cjs
+          TZ=Australia/Brisbane node scripts/lunar-new-year-regression.cjs
