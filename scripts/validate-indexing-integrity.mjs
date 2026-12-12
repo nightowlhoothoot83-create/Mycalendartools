@@ -17,6 +17,14 @@ const routeFor = file => {
 const canonicalRoutes = new Map();
 for (const file of files) {
   const html = fs.readFileSync(file, 'utf8');
+  // Pages uses the root error document to disable its SPA fallback.
+  if (file === '404.html') {
+    if (!html.includes('<meta name="robots" content="noindex">') ||
+        !html.includes('<a href="/">') || /<script|rel="canonical"/i.test(html)) {
+      fail.push('404.html: expected a static noindex error page with a home link');
+    }
+    continue;
+  }
   if (/pagead2\.googlesyndication\.com\/pagead\/js\/adsbygoogle\.js/i.test(html)) fail.push(`${file}: AdSense library bypasses the consent gate`);
   if (/href=["'](?!https?:\/\/)[^"']*\.html(?:[?#][^"']*)?["']/i.test(html)) fail.push(`${file}: internal .html link`);
   const matches = [...html.matchAll(/<link\b[^>]*rel=["']canonical["'][^>]*href=["']([^"']+)["']/gi)];
