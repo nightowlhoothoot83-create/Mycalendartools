@@ -1371,3 +1371,26 @@ label {
   margin: 0;
 }
 .info-howto h2 { color: var(--text); }
+
+/* ── Guides (Emma James, Dec 2026) ── */
+.guide-article h1{font-size:2.15rem;line-height:1.15;margin-bottom:12px}
+.guide-byline{color:var(--dim);font-size:.9rem;line-height:1.7;margin:0 0 26px;padding-bottom:18px;border-bottom:1px solid var(--border)}
+.guide-byline span{color:var(--muted)}
+.guide-figure{margin:28px 0}
+.guide-figure svg{display:block;width:100%;height:auto;border-radius:18px}
+.guide-figure figcaption{color:var(--dim);font-size:.82rem;line-height:1.6;margin-top:10px;text-align:center}
+.guide-scenario,.guide-note{background:linear-gradient(135deg,rgba(6,214,255,.07),rgba(139,92,246,.07));border:1px solid rgba(6,214,255,.22);border-radius:16px;padding:22px;margin:22px 0}
+.guide-scenario h3,.guide-note h2{margin:0 0 10px;color:var(--text)}
+.guide-formula{background:var(--surface2);border-left:3px solid var(--cyan);border-radius:0 12px 12px 0;padding:16px 18px;color:var(--text)!important}
+.guide-steps{padding-left:22px;margin-bottom:14px}
+.guide-steps li{font-size:.92rem;color:var(--muted);line-height:1.8;margin-bottom:6px}
+.guide-card-grid{display:grid;gap:18px;margin:28px 0}
+.guide-card{display:block;padding:24px;color:var(--muted)}
+.guide-card:hover{border-color:rgba(6,214,255,.45);transform:translateY(-2px)}
+.guide-card h2{color:var(--text);margin:8px 0 10px;font-size:1.35rem}
+.guide-card-kicker{color:var(--cyan);font-size:.75rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+.guide-card-meta{display:block;color:var(--dim);font-size:.82rem;margin-top:14px}
+.guide-faq{padding:28px 0 8px}
+.guide-related{padding:24px 0 8px}
+@media (max-width:1180px){.nav-sister-pill{display:none}.nav-links a{padding:6px 8px}}
+@media (max-width:480px){.guide-article h1{font-size:1.75rem}.guide-scenario,.guide-note,.guide-card{padding:18px}}

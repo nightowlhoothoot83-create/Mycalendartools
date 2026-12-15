@@ -8,6 +8,8 @@ function renderNav() {
     { href: '/countdown/', label: 'Countdowns' },
     { href: '/moon-phase/', label: 'Moon Phase' },
     { href: '/school-holidays/', label: 'School Holidays' },
+    { href: '/guides/', label: 'Guides' },
+    { href: '/#all-tools', label: 'All Tools' },
   ];
   const moreLinks = [
     { href: '/weeks-between/', label: '📅 Weeks Between' },
@@ -124,6 +126,8 @@ function renderSiteFooter() {
         <div class="footer-col">
           <h4>Info</h4>
           <ul>
+            <li><a href="/guides/">Guides</a></li>
+            <li><a href="/#all-tools">All Tools</a></li>
             <li><a href="/about/">About</a></li>
             <li><a href="/contact/">Contact</a></li>
             <li><a href="/faq/">FAQ</a></li>

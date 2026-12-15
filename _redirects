@@ -57,3 +57,7 @@ http://mycalendartools.pages.dev/* https://mycalendartools.net/:splat 301
 /zodiac.html /zodiac/ 301
 /index.html / 301
 /sitemap.html /sitemap 301
+/guides.html /guides/ 301
+/guides/inclusive-vs-exclusive-day-counting.html /guides/inclusive-vs-exclusive-day-counting/ 301
+/guides/why-leap-years-exist.html /guides/why-leap-years-exist/ 301
+/guides/planning-around-australian-school-terms.html /guides/planning-around-australian-school-terms/ 301
