@@ -15,6 +15,8 @@
 
   /* Load and initialise AdSense only after consent is granted. */
   function activateAds() {
+    /* No ad slots on this screen (utility/thin pages): do not load AdSense at all. */
+    if (!document.querySelector('ins.adsbygoogle')) return;
     function initialiseSlots() {
       var ads = document.querySelectorAll('ins.adsbygoogle');
       ads.forEach(function (ins) {
